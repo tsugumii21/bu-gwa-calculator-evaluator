@@ -257,8 +257,30 @@ html[data-theme="dark"] .calculator-study-scene{--study-window:#292d36;--study-d
   .v2-calculator .v2-latin-summary>.v2-summary-card:not(.v2-summary-hero) { grid-column:2; }
 }
 @media screen and (max-width:768px) {
-  .v2-calculator .v2-latin-summary { grid-template-columns:minmax(0,1fr); }
-  .v2-calculator .v2-latin-summary>.v2-summary-card { grid-column:1;grid-row:auto; }
-  .v2-calculator .v2-latin-summary>.v2-summary-hero { padding:var(--latin-space) var(--latin-touch) var(--latin-space) var(--latin-space); }
+  .v2-calculator .v2-summary-cards {
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--space-sm);
+  }
+
+  .v2-calculator .v2-summary-cards > .v2-summary-card {
+    grid-column:1;
+    grid-row:auto;
+    padding:var(--space-sm) 48px var(--space-sm) var(--space-sm);
+    gap:var(--space-sm);
+  }
+
+  .v2-calculator .v2-summary-hero { grid-template-columns:24px minmax(0,1fr); }
+  .v2-calculator .v2-summary-hero .v2-summary-copy { padding-top:0; }
+  .v2-calculator .v2-summary-icon { width:24px;height:24px; }
+  .v2-calculator .v2-summary-copy strong { font-size:18px;margin:var(--space-xs) 0; }
+  .v2-calculator .v2-summary-hero strong { font-size:40px;line-height:1.1;margin:var(--space-xs) 0; }
+  .v2-calculator .v2-summary-cards[data-state='pending'] .v2-summary-hero strong { font-size:32px; }
+
+  .v2-calculator .v2-latin-summary .v2-summary-hero .v2-summary-copy > strong {
+    font-size:22px;
+    margin:var(--space-xs) 0;
+  }
+  .v2-calculator .v2-latin-average { gap:0;margin:var(--space-sm) 0; }
+  .v2-calculator .v2-latin-average dd { font-size:32px; }
   .v2-calculator .v2-latin-actions>button { flex:1 1 100%; }
 }
