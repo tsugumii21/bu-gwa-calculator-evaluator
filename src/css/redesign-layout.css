@@ -3,8 +3,25 @@
 .rd-header{min-height:72px;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rd-border);gap:16px}
 .rd-brand{font-size:28px;font-weight:800;letter-spacing:-.03em}.rd-brand>span{color:var(--rd-link);margin-right:8px}
 .rd-theme{display:flex;gap:12px;align-items:center;font-size:14px}
-.rd-welcome .rd-theme-toggle{width:48px;height:48px;flex-shrink:0;justify-content:center;padding:8px;border:1px solid var(--rd-border);border-radius:50%;background:var(--rd-surface);color:var(--rd-text)}
-.rd-theme-toggle .rd-sky{width:32px;height:32px}
+.rd-welcome .rd-theme-toggle {
+  position:relative;
+  width:48px;
+  min-height:48px;
+  flex-shrink:0;
+  justify-content:center;
+  padding:4px;
+  border:1px solid var(--rd-border);
+  border-radius:12px;
+  background:var(--rd-surface);
+  color:var(--rd-text);
+  cursor:pointer;
+}
+.rd-theme-window { flex-shrink:0; }
+.rd-theme-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+html:not([data-theme='dark']) .rd-theme-moonrise,
+html[data-theme='dark'] .rd-theme-sunrise,
+html:not([data-theme='dark']) .rd-theme-label-light,
+html[data-theme='dark'] .rd-theme-label-dark { display:none; }
 .rd-intro{background:var(--rd-intro);padding:64px 48px 32px;display:flex;flex-direction:column}.rd-eyebrow{text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.14em;margin:0 0 24px}
 .rd-intro h1{font-size:var(--rd-display);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:0 0 24px}.rd-lede{font-size:22px;line-height:1.5;max-width:30ch;margin:0}
 .rd-duo{width:100%;max-width:380px;align-self:center;margin:32px 0 16px}.rd-note{margin:auto 0 12px;font-size:16px}.rd-intro small{color:var(--rd-muted);font-size:12px;letter-spacing:.08em}
