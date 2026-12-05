@@ -1,7 +1,7 @@
 # BU GWA Mascot Design Reference & Visual Specification (V2)
 
 Authoritative visual reference and brand rules for the **BU GWA Companion Duo** across all application views and themes.
-Baseline reference: The approved **Welcome Page Scene** (`src/components/illustrations/welcome-grade-scene.tsx`).
+Baseline reference: The [Welcome Page Scene](../../../src/components/illustrations/welcome-grade-scene.tsx) pairs a flat blue square and coral circle with the original tilted grade sheet. Both themes use thin, solid black monoline arms and legs, small circular hands, and simple faces.
 
 ## Approved scoped artwork update — 2026-11-23
 
@@ -14,7 +14,7 @@ For **dark Calculator and both footer themes**, the visual style anchor is the a
 
 This scoped update takes precedence over the older flat-art direction for those three scenes. The Welcome artwork and other existing illustrations retain their existing references.
 
-The dark Calculator desk and shared dark footer use `calculator-study-night-black-limbs.png` and `footer-books-dark-black-limbs.png`. Match the black ink used on the mascots’ faces for arms, round hands, legs and feet. The earlier ivory and charcoal variants remain in the asset directory.
+The dark Calculator desk uses `calculator-study-night-monoline.png`. It retains the study desk, lamp, ledger and calculator, with flat mascot bodies, thin black limbs and small round hands. The shared dark footer uses `footer-books-dark-black-limbs.png`. Earlier variants remain in the asset directory.
 
 ### Approved semester result artwork — 2026-11-23
 The user approved all five result previews. Dean's and President's List each use separate soft-shaded light/dark scenes matching the approved Calculator/footer style. Dark semester support preserves the reading composition with a wooden bench and short connected ivory feet. Production copies are `results-dean-{light,dark}-approved.png`, `results-president-{light,dark}-approved.png`, and `results-support-dark-approved.png` under `src/assets/mascot-references/`. Review sources: `docs/redesign/assets/result-review-2026-11-23/`.
@@ -107,9 +107,9 @@ The mascots are an inseparable collegiate companion duo representing academic ca
 ---
 
 ### Page 2: Simulator Page (`SimulatorView.tsx`)
-- **Light mode**: Blue holds a calculator and Coral displays a semester checklist under a pale blue arch and yellow sun. [Daytime PNG](../../../src/assets/mascot-references/simulator-grade-planning-light.png)
-- **Dark mode**: Blue taps a calculator while Coral marks an open semester planner at a low table. The warm cream arch keeps their limbs visible against graphite. [Study-table PNG](../../../src/assets/mascot-references/simulator-grade-planning.png)
-- **Shared style**: Use the approved Calculator art's rounded proportions, simple smiles, soft shading and black arms, round hands, legs and feet. Both PNGs have a transparent 960 × 600 canvas. Keep the calculator and planner readable at the existing 96 px mobile width.
+- **Light mode**: Blue holds a calculator and Coral displays a semester checklist under a pale blue arch and yellow sun. [Daytime PNG](../../../src/assets/mascot-references/simulator-grade-planning-light-monoline.png)
+- **Dark mode**: Blue taps a calculator while Coral marks an open semester planner at a low table. The warm cream arch keeps their limbs visible against graphite. [Study-table PNG](../../../src/assets/mascot-references/simulator-grade-planning-dark-monoline.png)
+- **Shared style**: Use flat rounded bodies, simple smiles, thin black arms and legs, and small black dot hands. Both PNGs have a transparent 960 × 600 canvas. Keep the calculator and planner readable at the existing 96 px mobile width.
 
 ---
 
@@ -126,7 +126,9 @@ The mascots are an inseparable collegiate companion duo representing academic ca
 ---
 
 ### Page 4: Handbook & Reference Hub (`HandbookView.tsx`)
-Handbook has 4 distinct sub-sections, each needing tailored narrative props:
+The dark headers use thin black limbs and small round black hands. Academic Policies uses the new white calendar and checklist scene. The Guide retains the calculator workflow, Overview the locked record drawer, and About the app-building card. The About project chart is a white paper card with dark ink, flanked by the flat blue and coral duo with thin black limbs in both themes.
+
+Original scene concepts:
 
 #### 4A. Academic Policies & Midyear (`policies`)
 - **Light Mode**: Duo standing in front of an open, beautifully illustrated Bicol University Student Handbook folio with neat category tab bookmarks.
