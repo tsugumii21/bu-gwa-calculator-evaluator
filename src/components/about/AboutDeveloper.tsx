@@ -344,7 +344,7 @@ export const AboutDeveloper: React.FC = () => {
               BSIT Student at BU Polangui · Creator & Maintainer
             </p>
             <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: 8, lineHeight: 1.5 }}>
-              Built for Bicol University students. The source is available for public review.
+              Built for Bicol University students.
             </p>
             <div className="dev-links" style={{ marginTop: 14, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <a
@@ -354,14 +354,6 @@ export const AboutDeveloper: React.FC = () => {
                 className="btn btn-secondary btn-sm"
               >
                 <i className="fa-brands fa-github"></i> GitHub Profile
-              </a>
-              <a
-                href="https://github.com/tsugumii21/bu-gwa-calculator-evaluator"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary btn-sm"
-              >
-                <i className="fa-solid fa-code-branch"></i> View Repository
               </a>
             </div>
           </div>

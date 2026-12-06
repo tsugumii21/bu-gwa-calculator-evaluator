@@ -1,8 +1,6 @@
 import { useAppStore } from '../../store';
 import { MascotReference } from '../illustrations/mascot-reference';
 
-const SOURCE_URL = 'https://github.com/tsugumii21/bu-gwa-calculator-evaluator';
-
 function returnToTop() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
@@ -24,7 +22,6 @@ export function SiteFooter() {
             <p className="site-footer-description">Unofficial academic planning tool for Bueño students.</p>
             <nav aria-label="Footer navigation">
               <button type="button" onClick={openHandbook}>Handbook</button>
-              <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
               <button type="button" onClick={returnToTop}>Back to top <span aria-hidden="true">↑</span></button>
             </nav>
           </div>
