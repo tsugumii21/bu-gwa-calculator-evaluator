@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CalendarDays, ChartNoAxesCombined, GraduationCap, Layers, MessageSquare, Send, X } from 'lucide-react';
+import { CalendarDays, ChartNoAxesCombined, GraduationCap, Layers, Send, TriangleAlert, X } from 'lucide-react';
 import { useAppStore, useSemesterStore } from '../../store';
 import { buildCalculationReport } from '../../core/calculation-report';
 import { classifyGuideQuestion, createGuideRateLimit, findGuidePolicy, formatGuidePolicy, GUIDE_COOLDOWN_MS, GUIDE_ENDPOINT, GUIDE_GREETINGS, GUIDE_QUESTION_LIMIT } from '../../core/academic-guide';
@@ -15,11 +15,13 @@ const GUIDE_NAME = 'BU Academic Guide';
 function GabayAvatar() {
   return <svg className="gabay-avatar" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
     <rect x="2" y="2" width="36" height="36" rx="9" fill="#f7ecda" />
-    <rect x="6" y="6" width="28" height="28" rx="6" fill="#326ff0" />
-    <path d="M5 27q-3 5 0 7m30-7q3 5 0 7M8 35l-1 3m25-3 1 3" fill="none" stroke="#f7ecda" strokeWidth="2.5" strokeLinecap="round" />
-    <circle cx="15" cy="17" r="1.6" fill="#142044" />
-    <circle cx="25" cy="17" r="1.6" fill="#142044" />
-    <path d="M15 23q5 6 10 0" fill="none" stroke="#142044" strokeWidth="2" strokeLinecap="round" />
+    <rect x="5" y="10" width="17" height="17" rx="4" fill="#326ff0" />
+    <circle cx="27" cy="23" r="9" fill="#ff8046" />
+    <g fill="#142044">
+      <circle cx="9.5" cy="16.5" r="1.1" /><circle cx="15.5" cy="16.5" r="1.1" />
+      <circle cx="24" cy="21.5" r="1.1" /><circle cx="30" cy="21.5" r="1.1" />
+    </g>
+    <path d="M10 21q2.5 3 5 0m9.5 5q2.5 3 5 0" fill="none" stroke="#142044" strokeWidth="1.3" strokeLinecap="round" />
   </svg>;
 }
 
@@ -49,6 +51,7 @@ export const BuenoAiDrawer: React.FC = () => {
   const [rateLimitWarning, setRateLimitWarning] = useState<string>('');
 
   const chatBodyRef = useRef<HTMLDivElement | null>(null);
+  const displayedMessageCount = useRef(0);
 
   const semesters = useSemesterStore((s) => s.semesters);
   useEffect(() => () => onlineRequest.current?.abort(), []);
@@ -64,8 +67,13 @@ export const BuenoAiDrawer: React.FC = () => {
   // Auto-scroll chat
   useEffect(() => {
     const body = chatBodyRef.current;
-    if (isOpen && body && aiChatMessages.length) body.scrollTop = body.scrollHeight;
-  }, [aiChatMessages, isAiLoading, isOpen]);
+    if (!isOpen || !body || !aiChatMessages.length) return;
+    if (aiChatMessages.length > displayedMessageCount.current) {
+      body.querySelector('.gabay-message-row:last-child[data-sender="ai"]')?.setAttribute('data-arrived', '');
+      displayedMessageCount.current = aiChatMessages.length;
+    }
+    body.scrollTop = body.scrollHeight;
+  }, [aiChatMessages.length, isAiLoading, isOpen]);
 
   // Cooldown countdown timer
   useEffect(() => {
@@ -180,16 +188,16 @@ export const BuenoAiDrawer: React.FC = () => {
 
   return (
     <>
-      <button type="button" className="bueno-ai-floating-btn" aria-haspopup="dialog"
+      <button type="button" className="bueno-ai-floating-btn" aria-haspopup="dialog" aria-label={`Ask ${GUIDE_NAME}`}
         onClick={() => setIsOpen(true)}>
-        <MessageSquare size={19} aria-hidden="true" />
-        <span>Ask {GUIDE_NAME}</span>
+        <span className="gabay-launcher-mark" aria-hidden="true"><GabayAvatar /></span>
+        <span className="gabay-launcher-label" aria-hidden="true">Ask {GUIDE_NAME}</span>
       </button>
 
       {/* Modal Overlay & Drawer */}
       {isOpen && (
         <div
-          className="modal-overlay"
+          className="modal-overlay gabay-overlay"
           role="dialog" aria-modal="true" aria-labelledby="bueno-helper-title" ref={dialogRef}
           onClick={event => { if (event.target === event.currentTarget) close(); }}
         >
@@ -201,7 +209,7 @@ export const BuenoAiDrawer: React.FC = () => {
                   <div className="gabay-title">
                     <h2 id="bueno-helper-title">{GUIDE_NAME}</h2>
                   </div>
-                  <p>BU handbook and grade planning</p>
+                  <p>Independent student helper</p>
                 </div>
               </div>
 
@@ -269,7 +277,7 @@ export const BuenoAiDrawer: React.FC = () => {
               {/* Rate Limit Warning Banner */}
               {rateLimitWarning && (
                 <div className="gabay-warning" role="status">
-                  <i className="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                  <TriangleAlert size={16} aria-hidden="true" />
                   <span>{rateLimitWarning}</span>
                 </div>
               )}
@@ -282,31 +290,29 @@ export const BuenoAiDrawer: React.FC = () => {
                   return (
                     <div
                       key={idx}
-                      className="gabay-message"
+                      className="gabay-message-row"
                       data-sender={msg.sender}
                     >
-                      <span className="gabay-message-author">{isUser ? 'You' : GUIDE_NAME}</span>
-                      {msg.text.split(/(\*\*.*?\*\*)/g).map((part, i) =>
-                        part.startsWith('**') && part.endsWith('**') ? (
-                          <strong key={i}>
-                            {part.slice(2, -2)}
-                          </strong>
-                        ) : (
-                          part
-                        )
-                      )}
+                      {!isUser && <GabayAvatar />}
+                      <div className="gabay-message">
+                        <span className="gabay-message-author">{isUser ? 'You' : GUIDE_NAME}</span>
+                        {msg.text.split(/(\*\*.*?\*\*)/g).map((part, i) =>
+                          part.startsWith('**') && part.endsWith('**')
+                            ? <strong key={i}>{part.slice(2, -2)}</strong>
+                            : part
+                        )}
+                      </div>
                     </div>
                   );
                 })}
 
-                {isAiLoading && (
-                  <div className="gabay-loading">
-                    <i className="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
-                    <span>Waiting for an online reply…</span>
-                  </div>
-                )}
-
               </div>
+              {isAiLoading && (
+                <div className="gabay-loading" role="status">
+                  <span className="gabay-loading-dots" aria-hidden="true"><span /><span /><span /></span>
+                  <span>Looking up a Handbook entry…</span>
+                </div>
+              )}
             </div>
 
             <footer className="gabay-footer">

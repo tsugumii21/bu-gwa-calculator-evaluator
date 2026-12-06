@@ -15,7 +15,7 @@ import { ScopedSummary } from './scoped-summary';
 import { ComputationDialog } from '../animations/computation-dialog';
 import { getRandomAnimation, peekNextAnimation, type AnimationEntry } from '../animations/animations';
 import { loadLottieAsset } from '../animations/lottie-assets';
-import { chooseResultMoment, type ResultMomentPool } from '../illustrations/result-moments';
+import { chooseResultQuote, getResultQuotes } from './result-quotes';
 
 const COMPUTATION_VIEWING_DURATION_MS = 2_700;
 
@@ -65,7 +65,7 @@ export const CalculatorView: React.FC = () => {
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
   const [isComputing, setIsComputing] = useState(false);
   const [computationAnimation, setComputationAnimation] = useState<AnimationEntry | null>(null);
-  const [resultMoment, setResultMoment] = useState<{ signature: string; index: number } | null>(null);
+  const [resultQuote, setResultQuote] = useState<{ signature: string; text: string | undefined } | null>(null);
   const pendingComputation = useRef('');
 
   const preloadComputation = useCallback(() => {
@@ -117,10 +117,8 @@ export const CalculatorView: React.FC = () => {
       computeAllSemesters();
       setLatinComputedSignature(report.signature);
     }
-    const pool: ResultMomentPool = mode === 'gwa'
-      ? report.termHonor?.level === 'president' ? 'president' : report.termHonor?.level === 'dean' ? 'dean' : 'support'
-      : report.latin.stage === 'targets-met' && report.bracket && !report.bracket.startsWith('Outside') ? 'latin' : 'support';
-    setResultMoment(previous => ({ signature: currentSignature, index: chooseResultMoment(pool, previous?.index ?? -1) }));
+    const quotes = getResultQuotes(mode, report);
+    setResultQuote(previous => ({ signature: currentSignature, text: chooseResultQuote(quotes, previous?.text) }));
     setIsResultOpen(true);
   };
 
@@ -246,7 +244,7 @@ export const CalculatorView: React.FC = () => {
       {/* SEMESTERS CONTAINER */}
       {isComputing && computationAnimation && <ComputationDialog scope={scope} animation={computationAnimation} onFinish={finishComputation} minimumDurationMs={COMPUTATION_VIEWING_DURATION_MS} />}
       <CalculationDialog report={report} mode={mode} scope={scope} isCurrent={isCurrent} isOpen={isResultOpen} onClose={closeResult}
-        moment={resultMoment?.signature === currentSignature ? resultMoment.index : undefined} />
+        quote={resultQuote?.signature === currentSignature ? resultQuote.text : undefined} />
 
       {/* MODALS */}
       <BulkPasteModal

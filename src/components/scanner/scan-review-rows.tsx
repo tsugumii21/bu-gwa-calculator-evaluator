@@ -15,22 +15,21 @@ export function ScanReviewRows({ rows, onChange, semesterTitle }: { rows: ScanCa
     if (field === 'units') setUnitDrafts(previous => ({ ...previous, [row.id]: { text: value, value: units } }));
     update(row.id, { [field]: field === 'units' ? units : value, conflicts, reviewed: false });
   };
-  return <div className="photo-course-editor"><div className="photo-course-columns" aria-hidden="true"><span>Code</span><span>Course name</span><span>Grade</span><span>Units</span><span /></div>
+  return <div className="photo-course-editor"><div className="photo-course-columns" aria-hidden="true"><span>Course name</span><span>Grade</span><span>Units</span><span /></div>
     {rows.map((row, index) => {
       const prefix = `${semesterTitle}, course ${index + 1}`;
       const issue = scanImportError([row]);
       const warning = courseNameWarning(row.name);
       const draft = unitDrafts[row.id];
       const unitText = draft && Object.is(draft.value, row.units) ? draft.text : row.units !== null && Number.isFinite(row.units) ? String(row.units) : '';
-      const invalid = { code: !row.code.trim(), name: !row.name.trim() || !!row.conflicts?.name,
+      const invalid = { name: !row.name.trim() || !!row.conflicts?.name,
         grade: !!row.conflicts?.grade || (!!row.grade && !isValidBUGrade(row.grade)),
         units: row.units === null || !Number.isFinite(row.units) || row.units < 0 || !!row.conflicts?.units };
       return <div className="photo-course-row" role="group" aria-label={prefix} key={row.id} data-import-blocked={!!issue} tabIndex={-1}>
         <div className="photo-course-fields">
-          <label><span>Code</span><input aria-label={`${prefix} code`} value={row.code} aria-invalid={invalid.code} onChange={event => update(row.id, { code: event.target.value, reviewed: false })} /></label>
-          <label><span>Course name</span><input aria-label={`${prefix} course name`} value={row.name} aria-invalid={invalid.name} onChange={event => choose(row, 'name', event.target.value)} /></label>
-          <label><span>Grade</span><input aria-label={`${prefix} grade`} value={row.grade} inputMode="decimal" placeholder="Pending" aria-invalid={invalid.grade} onChange={event => choose(row, 'grade', event.target.value)} /></label>
-          <label><span>Units</span><input aria-label={`${prefix} units`} inputMode="decimal" placeholder="Unknown" value={unitText} aria-invalid={invalid.units} onChange={event => choose(row, 'units', event.target.value)} /></label>
+          <label className="photo-course-name"><span>Course name</span><input aria-label={`${prefix} course name`} value={row.name} aria-invalid={invalid.name} onChange={event => choose(row, 'name', event.target.value)} /></label>
+          <label className="photo-course-grade"><span>Grade</span><input aria-label={`${prefix} grade`} value={row.grade} inputMode="decimal" placeholder="Pending" aria-invalid={invalid.grade} onChange={event => choose(row, 'grade', event.target.value)} /></label>
+          <label className="photo-course-units"><span>Units</span><input aria-label={`${prefix} units`} inputMode="decimal" placeholder="Unknown" value={unitText} aria-invalid={invalid.units} onChange={event => choose(row, 'units', event.target.value)} /></label>
           <button type="button" className="photo-icon photo-danger" aria-label={`Remove ${prefix}`} title={`Remove course ${index + 1}`} onClick={() => onChange(rows.filter(item => item.id !== row.id))}><X size={19} aria-hidden="true" /></button>
         </div>
         <p className="photo-course-source">Course {index + 1} · {row.sourceIds.length ? row.sourceIds.map(id => `Image ${Number(id.split(':').pop()) + 1}`).join(', ') : 'Manually added'}{!row.grade ? ' · Grade pending' : ''}</p>

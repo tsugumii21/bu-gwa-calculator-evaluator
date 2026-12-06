@@ -1,15 +1,4 @@
-import { useAppStore } from '../../store';
 import { MascotReference } from '../illustrations/mascot-reference';
-
-function returnToTop() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
-}
-
-function openHandbook() {
-  useAppStore.setState({ activeTab: 'handbook', isWelcomeDismissed: true });
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
 
 /** Project identity and credits shared by Welcome and the workspace. */
 export function SiteFooter() {
@@ -21,13 +10,9 @@ export function SiteFooter() {
           <div className="site-footer-identity">
             <p className="site-footer-brand"><span aria-hidden="true">✳</span> BU GWA Calculator</p>
             <p className="site-footer-description">Unofficial academic planning tool for Bueño students.</p>
+            <a className="site-footer-credit" href="https://github.com/tsugumii21" target="_blank" rel="noopener noreferrer">Built by Allen&nbsp;Del&nbsp;Valle</a>
           </div>
         </div>
-        <nav aria-label="Footer navigation">
-          <button type="button" onClick={openHandbook}>Handbook</button>
-          <button type="button" onClick={returnToTop}>Back to top <span aria-hidden="true">↑</span></button>
-          <a href="https://github.com/tsugumii21" target="_blank" rel="noopener noreferrer">Built by Allen Del Valle</a>
-        </nav>
       </div>
     </footer>
   );

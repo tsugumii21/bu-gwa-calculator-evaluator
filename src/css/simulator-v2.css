@@ -186,8 +186,6 @@ html[data-theme="dark"] #tab-simulator.v2-simulator,html[data-theme="dark"] .pla
   #tab-simulator .plan-baseline details[open] { grid-column:1/-1; }
 }
 #tab-simulator input[aria-invalid="true"] { border-color:var(--sim-danger);border-width:2px; }
-body:has(#tab-simulator) .bueno-ai-floating-btn { width:56px;min-width:56px;height:56px;padding:0;justify-content:center; }
-body:has(#tab-simulator) .bueno-ai-floating-btn>span { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
 #tab-simulator .plan-help-dialog .modal-body :is(p,ol,h3)+:is(p,ol,div) { margin-top:var(--space-md); }
 .plan-dialog-overlay .plan-help-dialog { box-sizing:border-box; }
 @media screen and (max-width:768px) {

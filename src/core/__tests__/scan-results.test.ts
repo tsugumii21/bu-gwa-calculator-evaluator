@@ -51,6 +51,29 @@ describe('Scan review safety', () => {
   it('does not merge different codes sharing the same course title', () => {
     expect(mergeScanCandidates([candidate(), candidate({ id: 'b:0', code: 'TEST 102' })])).toHaveLength(2);
   });
+  it('keeps observations with missing codes separate even when the names match', () => {
+    const rows = [candidate({ code: '' }), candidate({ id: 'b:0', code: ' ', sourceIds: ['b'] })];
+
+    expect(mergeScanCandidates(rows)).toHaveLength(2);
+  });
+
+  it('saves a reviewed course with no recognized code', () => {
+    expect(reviewedSubjects([candidate({ code: '', units: 3 })])).toEqual([
+      { code: '', name: 'Example course', units: 3, grade: '1.0' },
+    ]);
+  });
+
+  it('still requires a name on a row without a recognized code', () => {
+    expect(scanImportError([candidate({ code: '', name: '' })])).toContain('enter the course name');
+  });
+
+  it('does not restore unrelated observations just because both lack a code', () => {
+    const affected = candidate({ code: '', sourceIds: ['a', 'b'] });
+    const retained = candidate({ id: 'b:3', code: '', sourceIds: ['b'] });
+    const previous = [{ sourceId: 'b', candidates: [retained] } as ScanImageResult];
+
+    expect(replaceRetriedCandidates([affected, retained], previous, [], ['a'])).toEqual([retained]);
+  });
   it('preserves legitimate zero units and pending grades without a checkbox', () => {
     expect(scanImportError([candidate({ grade: '', reviewed: false })])).toBeNull();
   });

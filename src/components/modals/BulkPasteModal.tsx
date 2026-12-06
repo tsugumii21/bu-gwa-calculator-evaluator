@@ -3,6 +3,7 @@ import { ClipboardPaste, FileText } from 'lucide-react';
 import { useSemesterStore } from '../../store';
 import type { Subject } from '../../types';
 import { useAccessibleDialog } from '../../hooks/useAccessibleDialog';
+import { parseBulkPasteCourses } from '../../core/bulk-paste';
 import { buildCalculationReport } from '../../core/calculation-report';
 import { ImportRows } from './import-rows';
 import { RecordDialogHeader } from './record-dialog-header';
@@ -12,11 +13,11 @@ interface BulkPasteModalProps {
   onClose: () => void;
 }
 
-const SAMPLE_DATA = `CS 111 - Introduction to Computing - 3 - 1.2
-GEC 11 - Understanding the Self - 3 - 1.50
-MATH 111 - Calculus 1 - 4 - 1.7
-CS 112 - Computer Programming 1 - 3 - 1.2
-NSTP 1 - National Service Training Program 1 - 3 - 1.2`;
+const SAMPLE_DATA = `Introduction to Computing - 3 - 1.2
+Understanding the Self - 3 - 1.50
+Calculus 1 - 4 - 1.7
+Computer Programming 1 - 3 - 1.2
+National Service Training Program 1 - 3 - 1.2`;
 
 export const BulkPasteModal: React.FC<BulkPasteModalProps> = ({
   isOpen,
@@ -45,49 +46,7 @@ export const BulkPasteModal: React.FC<BulkPasteModalProps> = ({
       close();
       return;
     }
-    const rawText = text.trim();
-    if (!rawText) {
-      onClose();
-      return;
-    }
-
-    const lines = rawText.split('\n');
-    const newSubjects: Subject[] = [];
-
-    lines.forEach((line) => {
-      const trimmed = line.trim();
-      if (!trimmed) return;
-
-      const parseRow = (lineStr: string, delim: string): Subject => {
-        const parts = lineStr.split(delim).map((p) => p.trim());
-        if (parts.length >= 4) {
-          const codeVal = parts[0];
-          const gradeVal = parts[parts.length - 1];
-          const unitsVal = Number(parts[parts.length - 2]) || 0;
-          const nameVal = parts.slice(1, -2).join(` ${delim} `);
-          return { code: codeVal, name: nameVal, units: unitsVal, grade: gradeVal };
-        }
-        if (parts.length === 3) {
-          return { code: parts[0], name: parts[1], units: Number(parts[2]) || 0, grade: '' };
-        }
-        if (parts.length === 2) {
-          return { code: parts[0], name: parts[1], units: 0, grade: '' };
-        }
-        return { code: parts[0], name: '', units: 0, grade: '' };
-      };
-
-      if (trimmed.includes('\t')) {
-        newSubjects.push(parseRow(trimmed, '\t'));
-      } else if (trimmed.includes(',')) {
-        newSubjects.push(parseRow(trimmed, ','));
-      } else if (trimmed.includes('-')) {
-        newSubjects.push(parseRow(trimmed, '-'));
-      } else {
-        newSubjects.push({ code: trimmed, name: '', grade: '', units: 0 });
-      }
-    });
-
-    setReview(newSubjects);
+    setReview(parseBulkPasteCourses(text));
   };
 
   return (
@@ -110,13 +69,13 @@ export const BulkPasteModal: React.FC<BulkPasteModalProps> = ({
           {error && <p role="alert">{error}</p>}
           {review ? <><label className="v2-dialog-field">New semester title<input value={title} onChange={event => setTitle(event.target.value)} /></label><ImportRows subjects={review} onChange={setReview} /></> : <>
           <p className="modal-instruction">
-            One course per line. Include its code, description, units and an optional grade.
+            One course per line. Include the course name, units, and an optional grade.
           </p>
           <details className="record-format-help"><summary>See supported formats</summary>
           <ul className="modal-format-list">
-            <li><code>CS 111 - Introduction to Computing - 3 - 1.2</code></li>
-            <li><code>CS 111 [Tab] Introduction to Computing [Tab] 3 [Tab] 1.5</code></li>
-            <li><code>CS 111, Introduction to Computing, 3, 1.0</code></li>
+            <li><code>Introduction to Computing - 3 - 1.2</code></li>
+            <li><code>Introduction to Computing [Tab] 3 [Tab] 1.5</code></li>
+            <li><code>Introduction to Computing, 3, 1.0</code></li>
           </ul>
           </details>
           <label className="record-field-label" htmlFor="bulk-paste-textarea">Course rows</label>
@@ -127,7 +86,7 @@ export const BulkPasteModal: React.FC<BulkPasteModalProps> = ({
             rows={7}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={`CS 111 - Introduction to Computing - 3 - 1.2\nGEC 11 - Understanding the Self - 3 - 1.5\nMATH 111 - Calculus 1 - 4 - 1.0`}
+            placeholder={SAMPLE_DATA}
             style={{ resize: 'none' }}
           />
           </>}

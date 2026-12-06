@@ -6,9 +6,10 @@ import { LATIN_HONOR_RANGES } from '../../core/latin-honors';
 import { useAccessibleDialog } from '../../hooks/useAccessibleDialog';
 import { RESULT_MOMENTS, SUPPORT_MOMENT_INDEX } from '../illustrations/result-moments';
 import { MascotReference } from '../illustrations/mascot-reference';
+import { getResultQuotes } from './result-quotes';
 
 type Report = ReturnType<typeof buildCalculationReport>;
-type ResultProps = { report: Report; mode: CalculationMode; scope: string; isCurrent: boolean; moment?: number };
+type ResultProps = { report: Report; mode: CalculationMode; scope: string; isCurrent: boolean; quote?: string };
 const TERM_RESULT_SCENES = {
   president: 'results-president', dean: 'results-dean', none: 'results-support',
 } as const;
@@ -28,7 +29,7 @@ function selectLatinRangeScene(report: Report, isCurrent: boolean) {
 /** Shared numeric evidence with an outcome-specific, accessible result presentation. */
 export function CalculationResult({ report, mode, isCurrent }: ResultProps) {
   const honor = !isCurrent ? 'Awaiting recomputation' : mode === 'gwa' ? report.termHonor?.label ?? 'Pending'
-    : report.bracket?.startsWith('Outside') ? 'Outside Latin honors range' : `Current range: ${report.bracket ?? 'Not available'}`;
+    : report.bracket?.startsWith('Outside') ? 'Not eligible for Latin honors' : `Current range: ${report.bracket ?? 'Not available'}`;
   const latinRangeScene = mode === 'latin' ? selectLatinRangeScene(report, isCurrent) : null;
   const termLevel = report.termHonor?.level ?? 'none';
   const level = mode === 'gwa' ? termLevel : latinRangeScene && report.latin.stage === 'targets-met' ? 'latin' : 'none';
@@ -106,7 +107,7 @@ export function LatinCalculationDetails({ report, isCurrent }: { report: Report;
 }
 
 function ResultDetails({ report, mode, isCurrent }: ResultProps) {
-  return <details className={mode === 'latin' ? 'result-evidence result-evidence-latin' : 'result-evidence'} open={mode === 'latin' && isCurrent}>
+  return <details className={mode === 'latin' ? 'result-evidence result-evidence-latin' : 'result-evidence'}>
     <summary>{mode === 'latin' ? 'Calculation & graduation requirements' : 'Calculation & recognition details'}</summary>
     <p>Recorded units: <strong>{report.stats.totalUnits}</strong>. Recorded units are not necessarily earned credits.</p>
     {!isCurrent ? <p>Your entries changed. Compute again to update this result.</p> : <>
@@ -125,7 +126,8 @@ export function CalculationDialog(props: ResultProps & { isOpen: boolean; onClos
   const close = useCallback(() => onClose(), [onClose]);
   const ref = useAccessibleDialog(isOpen, close);
   if (!isOpen) return null;
-  const moment = RESULT_MOMENTS[isCurrent ? props.moment ?? SUPPORT_MOMENT_INDEX : SUPPORT_MOMENT_INDEX];
+  const currentQuote = isCurrent ? props.quote ?? getResultQuotes(mode, report)?.[0] : undefined;
+  const quote = currentQuote ?? RESULT_MOMENTS[SUPPORT_MOMENT_INDEX][1];
   const outcomeNote = isCurrent ? mode === 'latin' ? report.latin.note
     : report.termHonor?.label === 'Provisional' ? report.termHonor.reason : null : null;
   return <div className="modal-overlay v2-calculation-overlay" role="dialog" aria-modal="true" aria-labelledby="calculation-dialog-title" ref={ref}>
@@ -133,7 +135,7 @@ export function CalculationDialog(props: ResultProps & { isOpen: boolean; onClos
       <header><div><h2 id="calculation-dialog-title">{mode === 'gwa' ? 'Your semester result' : 'Your Latin honors review'}</h2><p className="result-scope">{props.scope}</p></div>
         <button type="button" className="result-close" onClick={close} aria-label="Close calculation result"><X size={24} aria-hidden="true" /></button></header>
       <CalculationResult {...props} />
-      <blockquote className="result-quote">“{moment[1]}”</blockquote>
+      <blockquote className="result-quote">“{quote}”</blockquote>
       {outcomeNote && <p className="result-provisional">{mode === 'latin' && <strong>{report.latin.label}. </strong>}{outcomeNote}</p>}
       {mode === 'latin' && <p className="result-notice">{LATIN_UNOFFICIAL_NOTICE}</p>}
       <ResultDetails {...props} />

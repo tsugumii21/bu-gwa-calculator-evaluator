@@ -3,6 +3,15 @@
 Authoritative visual reference and brand rules for the **BU GWA Companion Duo** across all application views and themes.
 Baseline reference: The [Welcome Page Scene](../../../src/components/illustrations/welcome-grade-scene.tsx) pairs a flat blue square and coral circle with the original tilted grade sheet. Both themes use thin, solid black monoline arms and legs, small circular hands, and simple faces.
 
+## Handbook About cards
+
+- **About the project** uses [Blue and Coral assembling a calculator](../../../src/assets/mascot-references/handbook-about-calculator-workbench.png). Their black monoline limbs and round hands sit inside a cream oval for contrast in both themes. The oval crops any glow at the asset edge.
+- **University and handbook resources** uses the original [StudentDuo chart illustration](../../../src/components/illustrations/student-duo.tsx) moved from **About the project**. The SVG has a transparent background and white chart paper in both themes.
+
+Built-in ImageGen prompt for the About illustration. Image 1 was the supplied chart duo.
+
+> New website illustration, flat vector-like sticker artwork with hard clean edges, landscape 3:2. Image 1 is the style and character reference. Draw the same smiling blue rounded square and coral-orange circle, each with two little vertical oval eyes, tiny curved smile, thin black wire arms and legs, little black dot hands and thin black feet. They are building a small calculator together. Blue holds a plain white calculator body steady on a small ochre worktable while Coral presses a single coral key, both full faces and feet visible. As in the reference use matte single-color fills, almost no outline on the bodies, no shadows. Behind the duo is one SOLID FLAT pale yellow rounded oval cutout for readability in dark mode. Put the scene against genuine transparent pixels with an absolutely crisp cutout edge at the yellow oval. The transparent area is totally empty with no fading. Zero glow, zero bloom, zero lighting effects, no drop shadow, no coloring outside sharp shapes, no gradients, no reflections, no soft shading. It should look like the reference's clean flat line drawing. No words, numbers, branding, or other characters. Full scene with little padding.
+
 ## Approved scoped artwork update — 2026-11-23
 
 For **dark Calculator and both footer themes**, the visual style anchor is the approved light Calculator PNG, `src/assets/mascot-references/calculator-review-light.png`. Match its rounded proportions, soft shading, clean outlines and friendly faces. The user approved all three replacement PNGs after reviewing enlarged and actual-size mockups.
