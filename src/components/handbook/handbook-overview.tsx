@@ -20,7 +20,7 @@ const DISCLAIMER_CLAUSES = [
   ]],
   ['Privacy and data processing', [
     'Saved grades and preferences stay in this browser. COR PDFs and image scans are processed locally. The image scanner may download its OCR engine and language data.',
-    'When online AI is configured, Google Gemini receives your question, relevant handbook excerpts, and recent online chat. The guide uses local handbook guidance when online access is unavailable. Keep portal credentials private.',
+    'When online AI is configured, Google Gemini may receive Handbook topic keywords and relevant excerpts to help choose an entry. Saved grades and chat history stay in the browser. Keep portal credentials private.',
     'The project does not claim independently verified compliance with the Philippine Data Privacy Act (RA 10173).',
   ]],
 ] as const;

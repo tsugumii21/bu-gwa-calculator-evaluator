@@ -23,8 +23,7 @@ import resultsPresidentLight from '../../assets/mascot-references/results-presid
 import resultsPresidentDark from '../../assets/mascot-references/results-president-dark-approved.png';
 import resultsSupportLight from '../../assets/mascot-references/results-support-light.svg';
 import resultsSupportDark from '../../assets/mascot-references/results-support-dark-approved.png';
-import gabayBuLight from '../../assets/mascot-references/gabay-bu-light.svg';
-import gabayBuDark from '../../assets/mascot-references/gabay-bu-dark.svg';
+import gabayBu from '../../assets/mascot-references/gabay-bu-light.svg';
 
 const SCENES = {
   footer: [footerLight, footerDark],
@@ -42,7 +41,7 @@ const SCENES = {
   'results-president': [resultsPresidentLight, resultsPresidentDark],
   'results-support': [resultsSupportLight, resultsSupportDark],
   'results-latin-support': [resultsSupportLight, resultsSupportLight],
-  'gabay-bu': [gabayBuLight, gabayBuDark],
+  'gabay-bu': [gabayBu, gabayBu],
 } as const;
 
 /** Decorative artwork for the active theme. */
