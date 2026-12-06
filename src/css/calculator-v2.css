@@ -170,7 +170,6 @@ html[data-theme="dark"] .calculator-study-scene{--study-window:#292d36;--study-d
 }
 .v2-calculator .sem-header-right{align-items:center;justify-content:flex-end;column-gap:8px;row-gap:8px}
 /* Leave the narrow-screen course controls clear while retaining the launcher's accessible name. */
-@media(max-width:768px){body:has(.v2-calculator) .bueno-ai-floating-btn{width:48px;min-width:48px;height:48px;padding:0;justify-content:center;right:14px;bottom:14px}body:has(.v2-calculator) .bueno-ai-floating-btn>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .v2-calculator .sem-header-right .sem-count-summary{margin:0;padding:0;text-align:right;line-height:1.5}
 @media(min-width:769px){.v2-calculator .sem-header-right{flex:0 0 auto;width:max-content;max-width:100%}.v2-calculator .sem-header-right .btn-compute-trigger{flex:0 0 auto;margin:0}.v2-calculator .sem-header-left{align-self:center}}
 @media(max-width:768px){.v2-calculator .sem-header-right{flex:0 0 100%;width:100%}.v2-calculator .sem-header-right .btn-compute-trigger{margin:0}.v2-calculator .sem-header-right .sem-count-summary{width:100%;flex:0 0 100%}}
