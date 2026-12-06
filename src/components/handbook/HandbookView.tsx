@@ -11,7 +11,7 @@ const SECTION_INTROS: Record<Section, string> = {
   policies: 'Look up grade ratings, honors criteria, and Midyear course loads.',
   guide: 'Build your record, calculate your grades, and plan future semesters.',
   overview: 'See what the calculator can tell you and when to contact the University.',
-  about: 'Learn who built the calculator, how it handles your information, and where to find its source.',
+  about: 'Learn who built the calculator and how it handles your information.',
 };
 
 /** Indexed handbook reader with current workflows and independent project credits. */

@@ -169,7 +169,8 @@ export const SemesterCard: React.FC<SemesterCardProps> = ({
                     checked={!!semester.isMidyear || isMidyearTerm(semester.title)}
                     onChange={(e) => updateSemester(semester.id, { isMidyear: e.target.checked })}
                   />{' '}
-                  Midyear Term
+                  <span className="sem-modifier-full-label">Midyear Term</span>
+                  <span className="sem-modifier-short-label">Midyear</span>
                 </label>
 
                 <button
@@ -197,7 +198,8 @@ export const SemesterCard: React.FC<SemesterCardProps> = ({
                     checked={semester.underload}
                     onChange={(e) => updateSemester(semester.id, { underload: e.target.checked })}
                   />{' '}
-                  Underloaded Term
+                  <span className="sem-modifier-full-label">Underloaded Term</span>
+                  <span className="sem-modifier-short-label">Underload</span>
                 </label>
 
                 <button

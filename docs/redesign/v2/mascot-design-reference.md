@@ -14,7 +14,7 @@ For **dark Calculator and both footer themes**, the visual style anchor is the a
 
 This scoped update takes precedence over the older flat-art direction for those three scenes. The Welcome artwork and other existing illustrations retain their existing references.
 
-The dark Calculator desk uses `calculator-study-night-monoline.png`. It retains the study desk, lamp, ledger and calculator, with flat mascot bodies, thin black limbs and small round hands. The shared dark footer uses `footer-books-dark-black-limbs.png`. Earlier variants remain in the asset directory.
+The dark Calculator desk uses `calculator-study-night-monoline.png`. It retains the study desk, lamp, ledger and calculator, with flat mascot bodies, thin black limbs and small round hands. The shared footer uses `footer-books-light-monoline.png` for the waving duo and `footer-books-dark-monoline.png` for the lamp scene. Both use flat blue and coral bodies, thin black limbs and small circular hands. Earlier variants remain in the asset directory.
 
 ### Approved semester result artwork — 2026-11-23
 The user approved all five result previews. Dean's and President's List each use separate soft-shaded light/dark scenes matching the approved Calculator/footer style. Dark semester support preserves the reading composition with a wooden bench and short connected ivory feet. Production copies are `results-dean-{light,dark}-approved.png`, `results-president-{light,dark}-approved.png`, and `results-support-dark-approved.png` under `src/assets/mascot-references/`. Review sources: `docs/redesign/assets/result-review-2026-11-23/`.

@@ -218,14 +218,6 @@ html[data-theme="dark"] .modal-overlay .v2-info-dialog{--info-accent-text:#ffb58
 .gabay-title { flex-wrap: wrap; }
 .gabay-avatar { width: 40px; height: 40px; flex-shrink: 0; }
 .gabay-title h2 { font: 800 26px/1.1 Outfit, sans-serif; color: var(--dialog-text); }
-.gabay-mode {
-    padding: 3px 8px;
-    border: 1px solid var(--gabay-rule);
-    border-radius: 999px;
-    color: var(--dialog-muted);
-    font-size: 12px;
-    line-height: 1.4;
-}
 .gabay-identity p, .gabay-welcome p, .gabay-footer p { color: var(--dialog-muted); }
 .gabay-identity p { font-size: 13px; margin-top: 4px; }
 .modal-overlay .gabay-header .modal-close-btn { width: 48px; }
