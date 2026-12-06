@@ -21,7 +21,7 @@ interface StagedCorSemester {
   fileName: string;
   subjects: Subject[];
   totalUnits: number;
-  unreadableCourseCodes: string[];
+  skippedCourseCount: number;
 }
 
 export const CorScanModal: React.FC<CorScanModalProps> = ({
@@ -97,11 +97,13 @@ export const CorScanModal: React.FC<CorScanModalProps> = ({
             fileName: file.name,
             subjects: result.subjects,
             totalUnits: units,
-            unreadableCourseCodes: result.unreadableCourseCodes,
+            skippedCourseCount: result.unreadableCourseCodes.length,
           });
         } else {
-          const unreadable = result.unreadableCourseCodes.join(', ');
-          const message = unreadable ? 'Check the credit units for ' + unreadable + ' and enter these courses manually.' : 'No COR schedule rows found.';
+          const skipped = result.unreadableCourseCodes.length;
+          const message = skipped
+            ? `Could not confirm credit units for ${skipped} ${skipped === 1 ? 'course' : 'courses'}. Check this PDF and enter the missing courses manually.`
+            : 'No COR schedule rows found.';
           setFailedFiles(previous => [...previous, { id: crypto.randomUUID(), file, message }]);
         }
       } catch (failure) {
@@ -344,10 +346,10 @@ export const CorScanModal: React.FC<CorScanModalProps> = ({
                         </span>
                       </div>
 
-                      {sem.unreadableCourseCodes.length > 0 && (
+                      {sem.skippedCourseCount > 0 && (
                         <p className="v2-dialog-note" role="status">
-                          Could not confirm credit units for {sem.unreadableCourseCodes.join(', ')}.
-                          {' '}These courses were skipped. Check your COR and enter them manually after importing.
+                          Skipped {sem.skippedCourseCount} {sem.skippedCourseCount === 1 ? 'course' : 'courses'} from {sem.fileName} because the credit units could not be confirmed.
+                          {' '}Check the PDF and enter the missing courses manually after importing.
                         </p>
                       )}
 

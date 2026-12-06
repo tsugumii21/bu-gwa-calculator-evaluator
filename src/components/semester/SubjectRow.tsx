@@ -15,16 +15,11 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
   onUpdate,
   onRemove,
 }) => {
-  const [localCode, setLocalCode] = React.useState(subject.code || '');
   const [localName, setLocalName] = React.useState(subject.name || '');
   const [localGrade, setLocalGrade] = React.useState(
     subject.grade !== undefined && subject.grade !== null ? String(subject.grade) : '',
   );
   const [unitsDraft, setUnitsDraft] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setLocalCode(subject.code || '');
-  }, [subject.code]);
 
   React.useEffect(() => {
     setLocalName(subject.name || '');
@@ -36,7 +31,7 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
     );
   }, [subject.grade]);
 
-  const rowIdentifier = subject.code ? subject.code : `Row ${index + 1}`;
+  const rowIdentifier = subject.name?.trim() || `course ${index + 1}`;
   const isInvalidGrade = localGrade.trim() !== '' && !isValidBUGrade(localGrade);
 
   const commitGrade = () => {
@@ -55,22 +50,7 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
 
   return (
     <tr>
-      <td data-label="Course code" style={{ width: '22%' }}>
-        <input
-          type="text"
-          className="form-control-sm"
-          value={localCode}
-          placeholder="e.g. CS 111 (Optional)"
-          onChange={(e) => setLocalCode(e.target.value)}
-          onBlur={() => {
-            if (localCode !== subject.code) onUpdate('code', localCode);
-          }}
-          autoComplete="off"
-          enterKeyHint="next"
-          aria-label={`Course Code for ${rowIdentifier}`}
-        />
-      </td>
-      <td data-label="Description" style={{ width: '46%' }}>
+      <td data-label="Course name">
         <input
           type="text"
           className="form-control-sm"
@@ -81,10 +61,10 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
             if (localName !== subject.name) onUpdate('name', localName);
           }}
           enterKeyHint="next"
-          aria-label={`Course Description for ${rowIdentifier}`}
+          aria-label={`Course name for row ${index + 1}`}
         />
       </td>
-      <td data-label="Grade" style={{ width: '14%' }}>
+      <td data-label="Grade">
         <div className="grade-input-wrapper" style={{ position: 'relative' }}>
           <input
             type="text"
@@ -126,7 +106,7 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
           )}
         </div>
       </td>
-      <td data-label="Units" style={{ width: '12%' }}>
+      <td data-label="Units">
         <input
           type="number"
           className="form-control-sm"
@@ -142,14 +122,14 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
           aria-label={`Credit Units for ${rowIdentifier}`}
         />
       </td>
-      <td data-label="Remove course" style={{ width: '6%', textAlign: 'center' }}>
+      <td data-label="Remove course" style={{ textAlign: 'center' }}>
         <button
           type="button"
           className="btn btn-danger btn-sm"
           style={{ minWidth: 48, minHeight: 48, margin: 'auto' }}
           onClick={onRemove}
           title="Remove Subject"
-          aria-label={`Remove subject ${rowIdentifier}`}
+          aria-label={`Remove ${rowIdentifier}`}
         >
           <i className="fa-solid fa-xmark"></i>
         </button>

@@ -8,7 +8,7 @@ export function scanImportError(rows: ScanCandidate[]): string | null {
   for (const [index, row] of rows.entries()) {
     const prefix = `Course ${index + 1}: `;
     if (row.conflicts && Object.keys(row.conflicts).length) return prefix + 'resolve the conflicting source values.';
-    if (!row.code.trim() || !row.name.trim()) return prefix + 'enter the course code and course name.';
+    if (!row.name.trim()) return prefix + 'enter the course name.';
     if (row.units === null || !Number.isFinite(row.units) || row.units < 0) return prefix + 'enter valid units.';
     if (row.grade && !isValidBUGrade(row.grade)) return prefix + 'enter a valid BU grade, INC, DRP, or leave pending.';
   }
@@ -34,7 +34,11 @@ export function replaceRetriedCandidates(rows: ScanCandidate[], previous: ScanIm
   const affected = rows.filter(row => row.sourceIds.some(id => retryIds.includes(id)));
   const retained = rows.filter(row => !affected.includes(row));
   const restored = previous.filter(result => !retryIds.includes(result.sourceId)).flatMap(result => result.candidates)
-    .filter(candidate => affected.some(row => key(row.code) === key(candidate.code) && row.sourceIds.some(id => candidate.sourceIds.includes(id))));
+    .filter(candidate => affected.some(row => {
+      const code = key(row.code);
+      const matches = code ? code === key(candidate.code) : row.id === candidate.id;
+      return matches && row.sourceIds.some(id => candidate.sourceIds.includes(id));
+    }));
   return mergeScanCandidates([...retained, ...restored, ...incoming.flatMap(result => result.candidates)]);
 }
 
@@ -64,7 +68,8 @@ function mergeField(row: ScanCandidate, incoming: ScanCandidate, field: 'grade' 
 export function mergeScanCandidates(rows: ScanCandidate[]): ScanCandidate[] {
   const result: ScanCandidate[] = [];
   for (const row of rows) {
-    const existing = result.find(item => row.code && key(item.code) === key(row.code));
+    const code = key(row.code);
+    const existing = code ? result.find(item => key(item.code) === code) : undefined;
     if (!existing) { result.push({ ...row, issues: [...row.issues], sourceIds: [...row.sourceIds], conflicts: row.conflicts ? structuredClone(row.conflicts) : undefined }); continue; }
     for (const field of ['grade', 'units', 'name'] as const) mergeField(existing, row, field);
     existing.sourceIds = [...new Set([...existing.sourceIds, ...row.sourceIds])];

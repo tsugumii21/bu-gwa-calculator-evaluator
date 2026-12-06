@@ -103,11 +103,11 @@
   .rd-calculator .subject-table tr td::before{content:attr(data-label)!important;display:block!important;height:auto!important;font-size:12px!important;font-weight:600;color:var(--rd-muted);margin-bottom:var(--space-xs)!important}
   .rd-calculator .subject-table td input.form-control-sm{height:48px!important;font-size:16px!important}
   .rd-calculator .semester-card .subject-table td button.btn{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
-  .rd-calculator .subject-table tbody td:first-child{grid-area:1 / 1 / 2 / -1;padding-inline-end:calc(48px + var(--space-sm))!important}
-  .rd-calculator .subject-table td:nth-child(2){grid-area:2 / 1 / 3 / -1}
-  .rd-calculator .subject-table td:nth-child(3){grid-area:3 / 1}
-  .rd-calculator .subject-table td:nth-child(4){grid-area:3 / 2}
-  .rd-calculator .subject-table td:last-child{grid-area:1 / 2;justify-self:end;align-self:end}
+  .rd-calculator .subject-table td[data-label="Course name"]{grid-area:1 / 1 / 2 / -1;padding-inline-end:calc(48px + var(--space-sm))!important}
+  .rd-calculator .subject-table td[data-label="Grade"]{grid-area:2 / 1}
+  .rd-calculator .subject-table td[data-label="Units"]{grid-area:2 / 2}
+  .rd-calculator .subject-table td[data-label="Remove course"]{grid-area:1 / 2;justify-self:end;align-self:end}
+  .rd-calculator .subject-table td[colspan]{grid-column:1/-1}
   .rd-calculator .subject-table tbody td:last-child::before{display:none!important}
   .rd-calculator .subject-table td:last-child button{margin:0!important}
   .rd-calculator-result{flex-wrap:wrap;padding:16px;gap:16px}

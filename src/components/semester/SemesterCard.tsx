@@ -232,10 +232,9 @@ export const SemesterCard: React.FC<SemesterCardProps> = ({
               <table className="subject-table">
                 <thead>
                   <tr>
-                    <th scope="col" style={{ width: '22%' }}>Course Code (Optional)</th>
-                    <th scope="col" style={{ width: '46%' }}>Course Description</th>
-                    <th scope="col" style={{ width: '14%' }}>Grade Rating</th>
-                    <th scope="col" style={{ width: '12%' }}>Credit Units</th>
+                    <th scope="col" style={{ width: '64%' }}>Course name</th>
+                    <th scope="col" style={{ width: '16%' }}>Grade Rating</th>
+                    <th scope="col" style={{ width: '14%' }}>Credit Units</th>
                     <th scope="col" style={{ width: '6%', textAlign: 'center' }}>Action</th>
                   </tr>
                 </thead>
@@ -254,7 +253,7 @@ export const SemesterCard: React.FC<SemesterCardProps> = ({
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={5} style={{ textAlign: 'center', padding: '16px', color: 'var(--text-muted)' }}>
+                      <td colSpan={4} style={{ textAlign: 'center', padding: '16px', color: 'var(--text-muted)' }}>
                         No course rows. Click &quot;+ Add Course Row&quot; below.
                       </td>
                     </tr>

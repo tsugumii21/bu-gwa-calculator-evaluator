@@ -71,7 +71,7 @@ body:has(.v2-record-overlay){overflow:hidden}
 .v2-record-overlay .v2-confirm-dialog .btn-danger{background:var(--record-danger-bg)!important;color:var(--record-on-danger)!important;border-color:transparent!important}
 .v2-record-overlay .v2-confirm-dialog .btn-danger:active{background:var(--record-danger-bg)!important}
 @media(hover:hover){.v2-record-overlay .modal-close-btn:hover,.v2-record-overlay .btn-secondary:hover{background:var(--record-warm)!important}.v2-record-overlay .modal-dropzone:hover,.v2-record-overlay .bucket-empty-dropzone:hover,.v2-record-overlay .modal-dropzone.drag-active{border-color:var(--record-accent-ink)!important;background:var(--record-warm)!important}.v2-record-overlay .btn-add-bucket:hover{border-color:var(--record-accent-ink)!important}}
-@media(min-width:769px){:is(.v2-import-overlay,#cor-scan-modal).v2-record-overlay .v2-import-rows fieldset{grid-template-columns:minmax(0,1fr) minmax(0,2fr) 80px 72px}:is(.v2-import-overlay,#cor-scan-modal).v2-record-overlay .v2-import-rows label:nth-of-type(2){grid-column:auto}}
+@media(min-width:769px){:is(.v2-import-overlay,#cor-scan-modal).v2-record-overlay .v2-import-rows fieldset{grid-template-columns:minmax(0,1fr) 80px 72px}:is(.v2-import-overlay,#cor-scan-modal).v2-record-overlay .v2-import-rows .import-course-name{grid-column:auto}}
 @media(max-width:768px){:is(#cor-scan-modal,#photo-scan-modal,#delete-confirm-modal,.v2-import-overlay).v2-record-overlay .v2-record-dialog{max-height:var(--dialog-height-limit)!important;border-radius:16px!important}:is(#cor-scan-modal,#photo-scan-modal,#delete-confirm-modal,.v2-import-overlay).v2-record-overlay :is(.modal-header,.modal-body,.modal-footer){padding:16px!important}.v2-record-overlay .record-dialog-header h2{font-size:21px!important}.v2-record-overlay .record-dialog-icon{width:32px;height:32px}.v2-record-overlay .record-dialog-heading{gap:10px}.v2-record-overlay .record-dialog-eyebrow{font-size:9px}.v2-record-overlay .modal-footer .btn-primary:nth-child(3){flex-basis:100%}.v2-record-overlay .modal-footer .btn{padding:12px!important}.v2-record-overlay .v2-import-rows fieldset{padding:12px}.v2-record-overlay .btn-add-bucket{font-size:13px}.v2-record-overlay .bucket-empty-dropzone{gap:8px}.v2-record-overlay .dropzone-title{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.v2-tools-imports .btn,.v2-record-overlay *{transition:none!important;animation:none!important}}
 
@@ -144,7 +144,7 @@ body:has(.v2-record-overlay){overflow:hidden}
 @media(max-width:768px){#photo-scan-modal .bucket-thumb-item{grid-template-columns:80px minmax(0,1fr)}#photo-scan-modal .bucket-thumb-item>.bucket-thumb-img{width:80px;height:64px}#photo-scan-modal .bucket-thumb-del-btn{grid-column:1/-1;justify-self:end}#photo-scan-modal .bucket-title-group{flex-basis:100%}#photo-scan-modal .bucket-remove-btn{margin-left:auto}#photo-scan-modal .scan-processing-panel{padding:12px 16px}#photo-scan-modal .scan-processing-panel+.modal-footer .scan-import-feedback{min-height:80px}}
 @media(prefers-reduced-motion:reduce){#photo-scan-modal .scan-activity.is-active{animation:none}}
 /* Photo import workbench: compact semester groups, protected exits and one scroll owner. */
-#photo-scan-modal { --photo-gap:8px;--photo-space:16px;--photo-section:24px;--photo-touch:48px;--photo-helper:13px;--photo-thumb:56px;--photo-code:96px;--photo-grade:72px;--photo-units:64px;--photo-radius:8px; }
+#photo-scan-modal { --photo-gap:8px;--photo-space:16px;--photo-section:24px;--photo-touch:48px;--photo-helper:13px;--photo-thumb:56px;--photo-grade:72px;--photo-units:64px;--photo-radius:8px; }
 #photo-scan-modal .photo-workbench { --dialog-width-limit:660px;--dialog-height-limit:calc(min(85vh,85svh) - 2px);box-sizing:border-box;max-height:var(--dialog-height-limit)!important; }
 #photo-scan-modal .photo-sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
 #photo-scan-modal [hidden] { display:none!important; }
@@ -222,7 +222,7 @@ body:has(.v2-record-overlay){overflow:hidden}
 @media screen and (min-width:769px) {
   #photo-scan-modal .photo-image-row { grid-template-columns:var(--photo-touch) var(--photo-thumb) minmax(0,1fr) 100px var(--photo-touch); }
   #photo-scan-modal .photo-image-row:not(:has(.photo-move)) { grid-template-columns:var(--photo-touch) var(--photo-thumb) minmax(0,1fr) var(--photo-touch); }
-  #photo-scan-modal .photo-course-columns,#photo-scan-modal .photo-course-fields { display:grid;grid-template-columns:var(--photo-code) minmax(0,1fr) var(--photo-grade) var(--photo-units) var(--photo-touch);gap:var(--photo-gap); }
+  #photo-scan-modal .photo-course-columns,#photo-scan-modal .photo-course-fields { display:grid;grid-template-columns:minmax(0,1fr) var(--photo-grade) var(--photo-units) var(--photo-touch);gap:var(--photo-gap); }
   #photo-scan-modal .photo-course-columns { font-size:var(--photo-helper);font-weight:600; }
   #photo-scan-modal .photo-course-fields label>span { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
 }
@@ -235,10 +235,9 @@ body:has(.v2-record-overlay){overflow:hidden}
   #photo-scan-modal .photo-move select { font-size:16px!important; }
   #photo-scan-modal .photo-course-columns { display:none; }
   #photo-scan-modal .photo-course-fields { grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--photo-touch); }
-  #photo-scan-modal .photo-course-fields label:nth-child(1) { grid-column:1/3; }
-  #photo-scan-modal .photo-course-fields label:nth-child(2) { grid-column:1/-1;grid-row:2; }
-  #photo-scan-modal .photo-course-fields label:nth-child(3) { grid-column:1;grid-row:3; }
-  #photo-scan-modal .photo-course-fields label:nth-child(4) { grid-column:2/4;grid-row:3; }
+  #photo-scan-modal .photo-course-fields .photo-course-name { grid-column:1/3;grid-row:1; }
+  #photo-scan-modal .photo-course-fields .photo-course-grade { grid-column:1;grid-row:2; }
+  #photo-scan-modal .photo-course-fields .photo-course-units { grid-column:2/4;grid-row:2; }
   #photo-scan-modal .photo-course-fields>.photo-danger { grid-column:3;grid-row:1;align-self:end; }
   #photo-scan-modal .photo-workbench-footer { display:flex!important; }
   #photo-scan-modal .photo-workbench-footer>.btn { flex:1;min-width:0!important; }
