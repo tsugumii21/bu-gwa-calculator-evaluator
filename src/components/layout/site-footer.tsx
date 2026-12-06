@@ -17,20 +17,17 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-main">
+          <MascotReference scene="footer" className="site-footer-mascot" />
           <div className="site-footer-identity">
             <p className="site-footer-brand"><span aria-hidden="true">✳</span> BU GWA Calculator</p>
             <p className="site-footer-description">Unofficial academic planning tool for Bueño students.</p>
-            <nav aria-label="Footer navigation">
-              <button type="button" onClick={openHandbook}>Handbook</button>
-              <button type="button" onClick={returnToTop}>Back to top <span aria-hidden="true">↑</span></button>
-            </nav>
           </div>
-          <MascotReference scene="footer" className="site-footer-mascot" />
         </div>
-        <div className="site-footer-meta">
+        <nav aria-label="Footer navigation">
+          <button type="button" onClick={openHandbook}>Handbook</button>
+          <button type="button" onClick={returnToTop}>Back to top <span aria-hidden="true">↑</span></button>
           <a href="https://github.com/tsugumii21" target="_blank" rel="noopener noreferrer">Built by Allen Del Valle</a>
-          <p className="site-footer-values">Scholarship · Leadership · Service · Character</p>
-        </div>
+        </nav>
       </div>
     </footer>
   );
